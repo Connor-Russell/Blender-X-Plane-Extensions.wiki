@@ -40,11 +40,17 @@ Each floor defines how to build the facade at a certain height. The floor is cho
 
 ## Wall
 Each wall defines what **segments** will be used along an edge of the facade. It's properties are as follows:
+
 **Minimum Length:** The minimum length of this wall when in placed auto-pick-walls mode
+
 **Maximum Length:** The maximum length of this wall when in placed auto-pick-walls mode
+
 **Minimum Heading:** The minimum heading of this wall relative to the first when placed in auto-pick-walls mode
+
 **Maximum Heading:** The maximum heading of this wall relative to the first when placed in auto-pick-walls mode
+
 **Spellings:** The list of spellings used to select **segments** when building geometry on edges using this wall
+
 - Each spelling has a list of entries. Each entry is a collection name. X-Plane auto calculates the length of the entire spelling, you only need to choose the segments
 
 ## Segments
