@@ -10,3 +10,5 @@ Additional features planned include:
 - Polygon Exporter
 - Polygon Importer
 - Autogen Point Exporter with auto-splitting of multiple material objects into different .objs
+
+Please note this is an **unofficial** plugin, and is in no way related to Laminar Research.
