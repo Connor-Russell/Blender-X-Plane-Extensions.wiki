@@ -7,3 +7,4 @@ Please keep in mind, just because you *can* import an object does not mean that 
 To import an object, simply go to the Blender file menu, choose the import option, then choose "X-Plane Object (.obj)". After importing, you will likely need to reconfigure file paths for the texture, then choose to "Update Material" to show the changes. Some things to keep in mind:
  - Vertices are not deduped (i.e. you will likely want to merge vertices by distance before attempting to move the model
  - Many material parameters are not yet imported
+ - Some animations do not import correctly, I haven't yet fully learned how the XP animation system works
