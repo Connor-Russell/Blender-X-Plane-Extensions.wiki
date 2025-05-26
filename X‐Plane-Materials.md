@@ -3,10 +3,16 @@ The X-Plane Material Properties in the Material Properties tab allows you to con
 
 All texture paths should be relative to the Blender file. Changing any setting will trigger the plugin to sync the Blender visual *settings* and X-Plane2Blender settings to the settings set in the X-Plane Material Panel. Textures however will only be reloaded upon clicking the "Update Material" button. This allows you to reload textures at any point, without selecting them, and allow you to select all your textures at once then loading, vs having to wait for it to load every time you select a texture.
 
+Please note only the NORMAL_METALNESS material model is supported, as this is what is typically used. If you have a specific use case for another model, please do reach out!
+
 # Properties
+**Use Separate Material Texture:** This allows you to use a material texture that is separate from your normal map. Mutually exclusive with "draped" property.
+
 **Albedo Texture:** This is your base texture. It is relative to the Blender File
 
 **Normal Texture:** This is your normal map texture. It is relative to the Blender file
+
+**Material Texture:** This is your material map texture, used when Use Separate Material Texture is true. Red channel is metalness, green is glossiness. It is relative to the Blender file.
 
 **Lit Texture:** This is your lit, or emissive, texture. It is relative to the Blender file.
 
