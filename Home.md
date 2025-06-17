@@ -8,5 +8,6 @@ This Blender Plugin provides additional functionality for X-Plane projects in Bl
 - Polygon Exporter
 - Polygon Importer
 - Autogen Point Exporter
+- Autogen Point Importer
 
 Please note this is an **unofficial** plugin, and is in no way related to Laminar Research.
