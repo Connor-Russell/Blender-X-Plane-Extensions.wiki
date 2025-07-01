@@ -33,7 +33,10 @@ In some cases, you may want the base tile to be cropped to a shape other than sq
 ## Boundary Meshes
 Boundary meshes are used for tree lines, facades, and crop polygons in autogen points. A boundary mesh is simply an object that creates an outline. This object should be flat on the Z axis, however it may be extruded vertically for ease of use. Please see the below photo for an example.
 
-## Attached Objects
+![Boundary Mesh Example](https://github.com/user-attachments/assets/4e0c971b-df74-4741-97d1-67a2299c8537)
+
+## Attached 
+Objects
 Objects can be attached to an autogen point with an Empty object. They must be a child of the Base Tile object, and their type must be set to Attached Object (in Object Properties > X-Plane AGP Object). You can also set the following properties:
 - Resource: The resource of the .obj, this can be a path relative to the .agp, or a library path
 - Draped: Whether this object is draped, sitting on the terrain, rather than at the MSL of the .agp
