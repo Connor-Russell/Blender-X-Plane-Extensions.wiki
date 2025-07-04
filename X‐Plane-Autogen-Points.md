@@ -57,7 +57,7 @@ Tree lines can be attached to an autogen point with a Boundary Mesh object. They
 Facades can be attached to an autogen point with a Boundary Mesh object. They must be a child of the Base Tile object, and their type must be set to Facade (in Object Properties > X-Plane AGP Object). You can also set the following properties:
 - **Resource:** The .fac to place here. This can be a .fac relative to the .agp, or a library path
 
-## Autosplit Objetcs
+## Autosplit Objects
 Autosplit objects are likely the feature you will find most useful for .agps. Autosplit objects allows you to create a full object like you normally would, but, you can use multiple materials. Upon export, the object will be broken up, the individual parts exported, and they will be recombined in the .agp to show in sim exactly how you'd expect. When you export, animations, lights, etc will be maintained, and everything will be reset after export, so your scene remains unchanged.
 
 To use autosplit objects, simply add an empty to your .agp, parent it to the Base Tile, and set it's type to "Autosplit object". Then, take your object and parent it to the empty. 
