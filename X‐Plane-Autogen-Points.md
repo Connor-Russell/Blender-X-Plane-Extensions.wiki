@@ -8,13 +8,13 @@ Each .agp consists of a base tile, and any number of "annotations", or attachmen
 
 ## Autogen Point Export Settings
 The Autogen Point export settings are used to configure a collection for export as a .agp. You can find it in the Scene Properties, and you can configure the following properties:
-- Name: The relative export path for the .agp
-- Layer Group: The layer group to draw the base tile in
-- Layer Group Offset: The offset to the layer group
-- Render Tile: Whether to render the base tile in sim
-- Tile LOD: The LOD of the tile. Default is 20000
-- Vegetation Asset: The .for asset to use for trees and tree lines
-- Texture Tiling: These settings allow you to cut your texture into a grid, which is reassembled in sim based on a mapping texture, allowing you remove tiling from your texture by rearranging the pieces of your texture in a pattern that doesn't repeat nearly as often. Please see the [X-Plane documentation](https://developer.x-plane.com/article/standard-shading-options-for-x-plane-10-scenery/#Tiling_Shader_Options) on this feature
+- **Name:** The relative export path for the .agp
+- **Layer Group:** The layer group to draw the base tile in
+- **Layer Group Offset:** The offset to the layer group
+- **Render Tile:** Whether to render the base tile in sim
+- **Tile LOD:** The LOD of the tile. Default is 20000
+- **Vegetation Asset:** The .for asset to use for trees and tree lines
+- **Texture Tiling:** These settings allow you to cut your texture into a grid, which is reassembled in sim based on a mapping texture, allowing you remove tiling from your texture by rearranging the pieces of your texture in a pattern that doesn't repeat nearly as often. Please see the [X-Plane documentation](https://developer.x-plane.com/article/standard-shading-options-for-x-plane-10-scenery/#Tiling_Shader_Options) on this feature
 
 ## Base Tile
 The base tile of the .agp is created with a simple plane. In order to designate a plane as a "Base Tile", you will need to set it's Type property to Base Tile, in Object Properties > X-Plane AGP Object.
@@ -38,21 +38,32 @@ Boundary meshes are used for tree lines, facades, and crop polygons in autogen p
 ## Attached 
 Objects
 Objects can be attached to an autogen point with an Empty object. They must be a child of the Base Tile object, and their type must be set to Attached Object (in Object Properties > X-Plane AGP Object). You can also set the following properties:
-- Resource: The resource of the .obj, this can be a path relative to the .agp, or a library path
-- Draped: Whether this object is draped, sitting on the terrain, rather than at the MSL of the .agp
-- Show Between Low: The object setting this object never shows below. When between this low and the next high, this object will show randomly some of the time.
-- Show Between High: The object setting this object always appears when at or above
+- **Resource:** The resource of the .obj, this can be a path relative to the .agp, or a library path
+- **Draped:** Whether this object is draped, sitting on the terrain, rather than at the MSL of the .agp
+- **Show Between Low:** The object setting this object never shows below. When between this low and the next high, this object will show randomly some of the time.
+- **Show Between High:** The object setting this object always appears when at or above
 
 ## Tree
 Trees can be attached to an autogen point with an Empty object. They must be a child of the Base Tile object, and their type must be set to Tree (in Object Properties > X-Plane AGP Object). You can also set the following properties:
-- Layer: The layer in the .for that should be used for this tree
+- **Layer:** The layer in the .for that should be used for this tree
 
 
 The tree's width and height are determined by the size of the empty.
 ## Tree Line
 Tree lines can be attached to an autogen point with a Boundary Mesh object. They must be a child of the Base Tile object, and their type must be set to Tree (in Object Properties > X-Plane AGP Object). You can also set the following properties:
-- Layer: The layer in the .for that should be used for this tree
+- **Layer:** The layer in the .for that should be used for this tree
 
 ## Facades
 Facades can be attached to an autogen point with a Boundary Mesh object. They must be a child of the Base Tile object, and their type must be set to Facade (in Object Properties > X-Plane AGP Object). You can also set the following properties:
-- Resource: The .fac to place here. This can be a .fac relative to the .agp, or a library path
+- **Resource:** The .fac to place here. This can be a .fac relative to the .agp, or a library path
+
+## Autosplit Objetcs
+Autosplit objects are likely the feature you will find most useful for .agps. Autosplit objects allows you to create a full object like you normally would, but, you can use multiple materials. Upon export, the object will be broken up, the individual parts exported, and they will be recombined in the .agp to show in sim exactly how you'd expect. When you export, animations, lights, etc will be maintained, and everything will be reset after export, so your scene remains unchanged.
+
+To use autosplit objects, simply add an empty to your .agp, parent it to the Base Tile, and set it's type to "Autosplit object". Then, take your object and parent it to the empty. 
+
+**Disclaimer:** More objects with unique materials = more draw calls = less performance! PLEASE use this feature responsibly so as not to turn your user's smooth 60fps sim into a powerpoint presentation!
+
+Autosplit objects have the following properties:
+- **Name:** By default, the name of the empty will be used, however you can set a name to be used in the autosplit object parts with this property. The resulting object names will follow the pattern *\_PT\_\<autosplit obj name\>\_\<material name\>.obj*. Note: Blender does not allow duplicate object names, so if you leave this blank, all object part names are garunteed to be unique. If however you set two autosplit objects to use the same name property, you risk two objects with the same name overwriting eachother.
+- **LODs:** You can specify the LODs to use for the autosplit object. Simply set the number of LOD buckets, and their min/max range in meters. This corresponds directly to the X-Plane2Blender object exporter LOD settings.
