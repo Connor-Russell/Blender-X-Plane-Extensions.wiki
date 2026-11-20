@@ -126,7 +126,7 @@ If you want to provide seasonal variants, you may enable the **Has Seasons (5 i
 
 # Trees
 
-Forests are made of trees. Trees must always have a 2D billboard. Trees can also have up to 3 3D meshes in up to 4 LOD levels (TODO: can we have 12 meshes, 3 per level, or 3 meshes across all levels?).
+Forests are made of trees. Trees must always have a 2D billboard. Trees can also have up to 3 3D meshes.
 
 In Blender X-Plane Extension, trees are represented by an **empty**, their **meshes** are represented by child mesh objects, and the **billboard** is represented by a vertical plane.
 
@@ -177,7 +177,7 @@ X-Plane supports moving trees in the wind. You however do not create animations.
 
 In an X-Plane .for, the billboard is defined by providing min/max UVs. It is important to understand this, because this is why the billboard requitements in X-Plane Blender Extensions are so strict.
 
-To create your tree billboard, you will need a 2D plane. Its bottom should be at Z 0, with the top at a positive Z value. It should be unwrapped at a uniform X and Y scale, with the top of the plane corresponding with the top of the texture.
+To create your tree billboard, you will need a 2D plane with exactly 4 vertices and rectangular UVs. Its bottom should be at Z 0, with the top at a positive Z value. It should be unwrapped at a uniform X and Y scale, with the top of the plane corresponding with the top of the texture.
 
 An easy way to do this right is create a plane, align it to be slightly bigger than your 3D model, with its bottom at Z 0, then go to an orthographic view, face the plane straight on, choose Unwrap > Project From View, and align it to the desired portion of your texture.
 
