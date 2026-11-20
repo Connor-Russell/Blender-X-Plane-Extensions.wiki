@@ -29,7 +29,7 @@ Your Blender file should be structured something like this:
 
 # Forest Level Properties
 
-Forests have a number of properties that apply to the whole forest. These can be configured in the forest collection’s settings, accessible in the scene tab:
+Forests have a number of properties that apply to the whole forest. These can be configured in the forest collection’s settings, accessible in the X-Plane Forests section in the Scene properties Tab:
 
 <img width="752" height="802" alt="Collection Properties" src="https://github.com/user-attachments/assets/90594bda-a405-47f1-8832-954d86d4df80" />
 
@@ -48,7 +48,7 @@ Forests have a number of properties that apply to the whole forest. These can be
 
 Forests can be placed in either **area** mode, **linear** mode, or **point** mode.
 
-In **area** mode, X-Plane places trees on a perfect grid. The X axis is parallel with the first edge, the Y axis is perpendicular. The **spacing** **property (2)** controls the spacing in meters of the grid on each axis. The **random** **property (3)** controls the max distance each tree can be randomly offset from it’s point on the grid in meters in each axis.
+In **area** mode, X-Plane places trees on a perfect grid. The X axis is parallel with the placement's first edge, the Y axis is perpendicular. The **spacing** **property (2)** controls the spacing in meters of the grid on each axis. The **random** **property (3)** controls the max distance each tree can be randomly offset from its point on the grid in meters in each axis.
 
 In **linear** mode, X-Plane places trees along a line. The **x** argument of the **spacing** **property (2)** controls the spacing from the prior tree. The x argument of the **random** **property (3)** controls how far the tree can deviate from the grid in meters.
 
@@ -82,7 +82,7 @@ In Blender X-Plane Extensions, groups are created on the forest collection level
 
 <img width="770" height="277" alt="Tree Properties" src="https://github.com/user-attachments/assets/36c7775e-4d9a-4845-bb45-5d4ffbfda2aa" />
 
-Each tree can then select which group it is a part of (6). If no group is specified, it will go in the first group for that layer (it is not clear to you as the user which group is the first, so if you're using groups, always specify the group for the tree!).
+Each tree can then select which group it is a part of (6). If you have created groups, each tree must be assigned to a group. If you do not, the behavior is undefined. 
 
 Groups are specific to the layer, but this is not indicated through the UI \*. Instead, the exporter collects the groups for that layer based on what groups are *used* by trees in that layer.
 
@@ -90,17 +90,17 @@ Groups are specific to the layer, but this is not indicated through the UI \*. I
 
 ### Perlin Noise Properties
 
-X-Plane can use Perlin noise to group certain randomized propertys as opposed to the natural uniform random distribution. For example, rather than height be random among all trees, trees can be grouped into taller and shorter clusters.
+X-Plane can use Perlin noise to group certain randomized properties as opposed to the natural uniform random distribution. For example, rather than height be random among all trees, trees can be grouped into taller and shorter clusters.
 
-You as the author do not have explicit control over where the grouping occurs, but you *can* control the *frequency* and *intensity* of the grouping with noise propertys.
+You as the author do not have explicit control over where the grouping occurs, but you *can* control the *frequency* and *intensity* of the grouping with noise properties.
 
 **Using Perlin Noise**
 
-Each noise property contains 4 sets of wavelength and amplitude pairs. The wavelength is in affect the cluster size, and the amplitude is the intensity of the effect. Typically you will want to combine multiple wavelengths, each shorter (that is, higher frequency), than the prior, to “muddy” the transitions. You may leave a wavelength 0 to leave a given pair unused
+Each noise property contains 4 sets of wavelength (meters) and amplitude (0-1) pairs. The wavelength is, in effect the cluster size, and the amplitude is the intensity of the effect. Typically, you will want to combine multiple wavelengths, each shorter (that is, higher frequency), than the prior, to “muddy” the transitions. You may leave a wavelength 0 to leave a given pair unused
 
 <img width="594" height="257" alt="Noise Params" src="https://github.com/user-attachments/assets/cb5f7808-d006-4bff-b862-4ee79108feab" />
 
-**Density Params (1):** Varies the density in clusters, Amplitude of 1 produces clusters that are either full density or empty, amplitudes fo 0 produce clusters that are the standard uniform density.  
+**Density Params (1):** Varies the density in clusters, Amplitude of 1 produces clusters that are either full density or empty, amplitudes of 0 produce clusters that are the standard uniform density.  
 **Choice Params (2):** Groups tree groups together vs uniform random distribution. Amplitude of 1 produces 1 group per cluster, 0 produces the default uniform random distribution  
 **Height Params (3):** Groups trees into taller and shorter clusters. Amplitude of 1 produces clusters at the minimum and maximum tree heights, amplitude 0 leaves tree height uniformly random.
 
@@ -122,7 +122,7 @@ For more details on material properties, see the \[Material Documentation\]([htt
 
 Blender X-Plane Extensions has the capability to automatically export seasonal variants of the forest. It will automatically append the season suffix according to the X-Plane convention (this *can* be customized, but I haven't implemented a system for this). The suffixes as \_SU, \_SP, \_FL, \_WI, for summer, spring, fall, and winter, respectively.
 
-If you want to provide seasonal variants, you may enable the **Has Seasons (6 in forest properties)** setting in the forest properties. You will then need to specify the 2D and 3D material for each season. If only one material is provided, it will be used for both 2D and 3D. If neither is provided, that season is omitted.
+If you want to provide seasonal variants, you may enable the **Has Seasons (5 in forest properties)** setting in the forest properties. You will then need to specify the 2D and 3D material for each season. If only one material is provided, it will be used for both 2D and 3D. If neither is provided, that season is omitted.
 
 # Trees
 
@@ -130,7 +130,7 @@ Forests are made of trees. Trees must always have a 2D billboard. Trees can also
 
 In Blender X-Plane Extension, trees are represented by an **empty**, their **meshes** are represented by child mesh objects, and the **billboard** is represented by a vertical plane.
 
-Both meshes and the tree object have propertys, these are specified in the Object properties for the mesh objects and empty object, respectively.
+Both meshes and the tree object have properties, these are specified in the Object properties for the mesh objects and empty object, respectively.
 
 ### Properties
 
@@ -148,7 +148,7 @@ Tree properties are controlled in the X-Plane Forests section in the Object Prop
 
 ## Meshes
 
-A tree can contain up to 3 meshes. Trees can have up to 4 LOD levels, so you will traditionally have one mesh per LOD level. LODs can be additive it selective, however additive is what’s typically used.
+A tree can contain up to 3 meshes. Trees can have up to 4 LOD levels, so you will traditionally have one mesh per LOD level. LODs are typically additive as they blend out.
 
 ### Properties
 
@@ -159,13 +159,13 @@ Mesh properties are controlled in the object properties tab, in the X-Plane Fore
 - **Near LOD (1):** the distance in meters the tree will fully be blended in at.
 - **Far LOD (2):** The distance in meters this mesh will be fully faded out at
 - **No Shadow (3):** Disables shadow casting for this mesh
-- **Bend Scale (4):** This is how much the *whole* tree automatically bends in the wind. The top will bend the most while verticies at Z 0 will not be moved. This is independent of
+- **Bend Scale (4):** This is how much the *whole* tree automatically bends in the wind. The top will bend the most while vertices at Z 0 will not be moved. 
 - **Max Displacement (5):** Max distance far this tree bends in meters
 - **Max Displacement Speed (6):** The wind speed (in knots?) required to meet the max displacement
 
 ### Wind Control
 
-X-Plane supports moving trees in the wind. You however do not create animations. Rather, you control how much each *vertex* moves in the wind. This is controlled by 3 vertex groups:
+X-Plane supports moving trees in the wind. You however do not create animations. Trees are animated in two ways, full tree bending (specified on the mesh level), and per-vertex "wind flutter" animations. Bend animations are controlled by the mesh bend parameters, and the flutter animations are controlled by vertex weights in 3 groups:
 
 **Stiffness:** Each vertices' weight in this layer group controls how much this vertex can be displaced *laterally* by wind flutter animations, with higher values being more displacement
 
@@ -177,9 +177,9 @@ X-Plane supports moving trees in the wind. You however do not create animations.
 
 In an X-Plane .for, the billboard is defined by providing min/max UVs. It is important to understand this, because this is why the billboard requitements in X-Plane Blender Extensions are so strict.
 
-To create your tree billboard, you will need a 2D plane. It's bottom should be at Z 0, with the top at a positive Z value. It should be unwrapped at a uniform X and Y scale, with the top of the plane corresponding with the top of the texture.
+To create your tree billboard, you will need a 2D plane. Its bottom should be at Z 0, with the top at a positive Z value. It should be unwrapped at a uniform X and Y scale, with the top of the plane corresponding with the top of the texture.
 
-An easy way to do this right is create a plane, align it to be slightly bigger than your 3D model, with it's bottom at Z 0, then go to an orthographic view, face the plane straight on, choose Unwrap > Project From View, and align it to the desired portion of your texture.
+An easy way to do this right is create a plane, align it to be slightly bigger than your 3D model, with its bottom at Z 0, then go to an orthographic view, face the plane straight on, choose Unwrap > Project From View, and align it to the desired portion of your texture.
 
 # Performance Best Practices
 
@@ -195,5 +195,5 @@ An easy way to do this right is create a plane, align it to be slightly bigger t
 - Bend Scale, max displacement, and max displacement speed on the mesh control how much the *entire* tree bends, your vertex group simply control "flutter" style animations.
 - Stiffness and edge stiffness should generally change gradually. If you have a 2D atlas connected to a 3D branch, the base of the atlas should have stiffness values similar to values at that part of the branch, so they move together.
     - You may want to make 2D atlases single sided while weight painting, then duplicate and flip normals when you're done, so one side doesn't have values that differ from the other.
-- Similarly, phase should differ gradually, and in most cases, a single atlas face should have the same phase across it's verticies so it moves together.
+- Similarly, phase should differ gradually, and in most cases, a single atlas face should have the same phase across its vertices, so it moves together.
 
