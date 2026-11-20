@@ -34,17 +34,17 @@ Forests have a number of properties that apply to the whole forest. These can be
 <img width="752" height="802" alt="Collection Properties" src="https://github.com/user-attachments/assets/90594bda-a405-47f1-8832-954d86d4df80" />
 
 - **Export Path (1):** Controls the export path. Can be a relative path. If the extension is omitted, it will be added. If the name is omitted, the collection name is used
-- **Spacing (2):** Controls the spacing between trees (see Modes Spacing and Random)
-- **Random (3):** Controls the random offset of trees (see Modes Spacing and Random)
+- **Spacing (2):** Controls the spacing between trees (see [Modes Spacing and Random](https://github.com/Connor-Russell/Blender-X-Plane-Extensions/wiki/X%E2%80%90Plane-Forests#modes-spacing-and-random))
+- **Random (3):** Controls the random offset of trees (see [Modes Spacing and Random](https://github.com/Connor-Russell/Blender-X-Plane-Extensions/wiki/X%E2%80%90Plane-Forests#modes-spacing-and-random))
 - **Cast Shadows (4):** If off, disables shadow casting for the whole forest
-- **Has Seasons (5):** Enables automatic export of seasonal variations, and material choice for each season (see Seasons)
-- **Groups (6):** Controls groups and weights (see Layers and Groups)
-- **Noise Parameters (7):** Controls noise parameters for density, choice, and height (see Noise Properties)
-- **Skip Surfaces (8):** Controls what surfaces individual trees will not be placed on (see Skip Surfaces)
+- **Has Seasons (5):** Enables automatic export of seasonal variations, and material choice for each season (see [Seasons](https://github.com/Connor-Russell/Blender-X-Plane-Extensions/wiki/X%E2%80%90Plane-Forests#seasons))
+- **Groups (6):** Controls groups and weights (see [Layers and Groups](https://github.com/Connor-Russell/Blender-X-Plane-Extensions/wiki/X%E2%80%90Plane-Forests#layers-and-groups))
+- **Noise Parameters (7):** Controls noise parameters for density, choice, and height (see [Noise Properties](https://github.com/Connor-Russell/Blender-X-Plane-Extensions/wiki/X%E2%80%90Plane-Forests#perlin-noise-properties))
+- **Skip Surfaces (8):** Controls what surfaces individual trees will not be placed on (see [Skip Surfaces](https://github.com/Connor-Russell/Blender-X-Plane-Extensions/wiki/X%E2%80%90Plane-Forests#skip-surface))
 
 ## Placement
 
-### Modes Spacing and Random
+### Modes, Spacing, and Random
 
 Forests can be placed in either **area** mode, **linear** mode, or **point** mode.
 
@@ -52,7 +52,7 @@ In **area** mode, X-Plane places trees on a perfect grid. The X axis is parallel
 
 In **linear** mode, X-Plane places trees along a line. The **x** argument of the **spacing** **property (2)** controls the spacing from the prior tree. The x argument of the **random** **property (3)** controls how far the tree can deviate from the grid in meters.
 
-In **point** mode, X-Plane ignores both the **spacing** and **random** propertys, placing one the tree exactly on each forest placement node.
+In **point** mode, X-Plane ignores both the **spacing** and **random** properties, placing one the tree exactly on each forest placement node.
 
 ### Skip Surface
 
@@ -60,7 +60,7 @@ The **skip surface property (8)** tells X-Plane can skip placing *individuals* 
 
 Note that X-Plane loads scenery in small chunks as you fly, and the order is not guaranteed between elements, so skipping surfaces that are not a part of the *terrain* is unreliable. For example, skipping asphalt to keep trees off a road would be unreliable because X-Plane may load the forest before the road, and therefore not know to exclude trees where the road will be.
 
-### Layers Groups and Noise
+### Layers and Groups
 
 Forest placement has 2 key concepts that control placement; **layers** and **groups**. Assignment of trees to layers and groups is done on a per-tree basis, while noise properties for groups is configured in the forest settings.
 
