@@ -2,13 +2,13 @@
 
 This document describes the logic of X-Plane 12 forests, and how to create them in Blender using the X-Plane Extensions addon for Blender. Prior knowledge of Blender is assumed, prior knowledge of X-Plane’s .for format is not.
 
-## Overview
+# Overview
 
 The X-Plane Forest format (.for) allows you to place trees within an area, along a line, or at given positions. Each file contains material properties, placement properties, and tree definitions.
 
 Each forest is created from one collection, one or more layer collections (children of the forest collection), one or more trees (empty objects, children of the layer collection), up to 3 3D meshes (children of the empty objects), and 1 billboard per tree (child of the empty object). Materials are determined automatically, unless seasons are turned on in which case they are explicitly assigned on the forest collection.
 
-### Structure
+**Structure**
 
 Your Blender file should be structured something like this:
 
@@ -27,7 +27,7 @@ Your Blender file should be structured something like this:
             - **Mesh Object:** 3D mesh of a fern
             - **Mesh Object:** Vertical plane used as billboard
 
-## Forest Level Properties
+# Forest Level Properties
 
 Forests have a number of properties that apply to the whole forest. These can be configured in the forest collection’s settings, accessible in the scene tab:
 
@@ -68,17 +68,17 @@ A forest **layer** is another set of trees placed in the same area - it is entir
 
 **Groups** work with **Perlin noise properties** to allow you to group similar trees together. For example, you may have a mixed forest that contains both conifers and birch trees, you may want to group the birch trees in small clusters intermixed with the conifers. To do this, you would configure the conifers in one group, and birches in another. Then by using **choice params** you can cluster the groups together.
 
-#### Using Layers
+**Using Layers**
 
 The layer the tree is in is determined by the collection. Within the forest collection, you should have one or more child collections, the order is determined by sorting (so it is recommended you name the collections by layer number, i.e. 0, 1, 2, etc)
 
-#### Defining Groups
+**Defining Groups**
 
 <img width="742" height="147" alt="Groups" src="https://github.com/user-attachments/assets/04f355ec-7006-485c-b3b9-66f45a26c4c3" />
 
 In Blender X-Plane Extensions, groups are created on the forest collection level (see below). Here you can add groups (4), name groups (1), set their weight (2), and remove them (3).
 
-#### Assigning Groups
+**Assigning Trees to Groups**
 
 <img width="770" height="277" alt="Tree Properties" src="https://github.com/user-attachments/assets/36c7775e-4d9a-4845-bb45-5d4ffbfda2aa" />
 
@@ -88,13 +88,13 @@ Groups are specific to the layer, but this is not indicated through the UI \*. I
 
 \* This decision was made to prevent overcrowding in the UI. Additionally by using group names, and allowing names in layers, it should be quite easy to map what groups are used where.
 
-## Perlin Noise Properties
+### Perlin Noise Properties
 
 X-Plane can use Perlin noise to group certain randomized propertys as opposed to the natural uniform random distribution. For example, rather than height be random among all trees, trees can be grouped into taller and shorter clusters.
 
 You as the author do not have explicit control over where the grouping occurs, but you *can* control the *frequency* and *intensity* of the grouping with noise propertys.
 
-### Using Perlin Noise
+**Using Perlin Noise**
 
 Each noise property contains 4 sets of wavelength and amplitude pairs. The wavelength is in affect the cluster size, and the amplitude is the intensity of the effect. Typically you will want to combine multiple wavelengths, each shorter (that is, higher frequency), than the prior, to “muddy” the transitions. You may leave a wavelength 0 to leave a given pair unused
 
@@ -124,7 +124,7 @@ Blender X-Plane Extensions has the capability to automatically export seasonal v
 
 If you want to provide seasonal variants, you may enable the **Has Seasons (6 in forest properties)** setting in the forest properties. You will then need to specify the 2D and 3D material for each season. If only one material is provided, it will be used for both 2D and 3D. If neither is provided, that season is omitted.
 
-## Trees
+# Trees
 
 Forests are made of trees. Trees must always have a 2D billboard. Trees can also have up to 3 3D meshes in up to 4 LOD levels (TODO: can we have 12 meshes, 3 per level, or 3 meshes across all levels?).
 
@@ -132,7 +132,7 @@ In Blender X-Plane Extension, trees are represented by an **empty**, their **mes
 
 Both meshes and the tree object have propertys, these are specified in the Object properties for the mesh objects and empty object, respectively.
 
-#### Properties
+### Properties
 
 Tree properties are controlled in the X-Plane Forests section in the Object Properties tab:
 
@@ -146,11 +146,11 @@ Tree properties are controlled in the X-Plane Forests section in the Object Prop
 - **Max LOD (5):** This is the maximum LOD *for this tree*. It overrides the forest-level LOD for this tree, however exceeding the sim calculated max LOD will have no effect - the smaller of the two values will be used
 - **Group (6):** The group this tree belongs to (see Layers and Groups)
 
-### Tree Meshes
+## Meshes
 
 A tree can contain up to 3 meshes. Trees can have up to 4 LOD levels, so you will traditionally have one mesh per LOD level. LODs can be additive it selective, however additive is what’s typically used.
 
-#### Properties
+### Properties
 
 Mesh properties are controlled in the object properties tab, in the X-Plane Forest group:
 
@@ -181,7 +181,7 @@ To create your tree billboard, you will need a 2D plane. It's bottom should be a
 
 An easy way to do this right is create a plane, align it to be slightly bigger than your 3D model, with it's bottom at Z 0, then go to an orthographic view, face the plane straight on, choose Unwrap > Project From View, and align it to the desired portion of your texture.
 
-## Performance Best Practices
+# Performance Best Practices
 
 - Try to avoid excessively high polycounts. 1000-2000 is appropriate for most trees, 3000-4000 for very large trees. But less is more, if you can get away with a lower polycount, do it
 - Prefer using a texture for branches beyond the trunk vs using individual 3d leaves.
@@ -190,7 +190,7 @@ An easy way to do this right is create a plane, align it to be slightly bigger t
 - Check your LODs in sim to make sure you aren't drawing stuff longer than it meaningfully contributes to visuals. You probably don't want to be drawing 3D past 1km, more likely 500m.
 - You will likely also want at least 1 intermediate mesh LOD. Consider deleting faces that aren't facing away from the trees center (and therefore are less visible from a distance)
 
-## Wind Best Practices
+# Wind Best Practices
 
 - Bend Scale, max displacement, and max displacement speed on the mesh control how much the *entire* tree bends, your vertex group simply control "flutter" style animations.
 - Stiffness and edge stiffness should generally change gradually. If you have a 2D atlas connected to a 3D branch, the base of the atlas should have stiffness values similar to values at that part of the branch, so they move together.
